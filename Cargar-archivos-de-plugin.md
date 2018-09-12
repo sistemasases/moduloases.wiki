@@ -4,4 +4,23 @@ Para ver información detallada de el File API de moodle visita [la siguiente UR
 
 Para efectos del block ases, hay dos momentos en los que se desea conectar con dicha API, al momento de guardar los archivos y al momento de recuperarlos por medio de una URL.
 
-Para guardar los archivos, por el momento se estan usando los formularios de moodle, los cuales implementan funcionalidades especificas para almacenamiento de archivos, como puede verse en el formulario de actualizacion de   [imagen de suario](https://github.com/sistemasases/moduloases/blob/master/classes/mdl_forms/UserImageForm.php)
+Para guardar los archivos, por el momento se estan usando los formularios de moodle, los cuales implementan funcionalidades especificas para almacenamiento de archivos, como puede verse en el formulario de actualizacion de   [imagen de suario](https://github.com/sistemasases/moduloases/blob/master/classes/mdl_forms/UserImageForm.php), donde se hace uso de el campo de tipo filepicker, para mas información acerca de Form API visita [el siguiente enlace.](https://docs.moodle.org/dev/Form_API).
+
+Un ejemplo de el manejo logico visto de manera bastante básica que moodle le permite gestionar a un bloque o plugin es el siguiente
+block_ases/
+   --file_area
+       --unique_item_id(user_id)
+           image.png
+       --unique_item_id(user_id)
+           image.png
+       --unique_item_id(user_id)
+           image.gift
+    --custom_file_area1/
+    ...
+    --custom_file_areaN
+Para almacenar un archivo se necesita conocer el nombre de el plugin, el contexto de el plugin y en que file area se desea almacenar, ademas se debe conocer un identificador unico de item el cual le de nombre a la carpeta (logica) en la cual se va a almacenar.
+
+Por ejemplo, si se desea adicionar una imagen de usuario para el usuario con id 8000 el codigo seria el siguiente:
+`file_save_draft_area_files($form_data->imagefile, $contextblock->id, 'block_ases', 'profile_image', $ases_user_id);`
+ Donde image file es una imagen obtenida de un formulario enviado por el usuario, `$contextblock->id` es el contexto del bloque ases, profile_image es el file area de las imagenes de usuario y por ultimo el identificador unico es el id de el usuario ases, para ver un ejemplo real de como almacenar un archivo visite [visite ](https://github.com/sistemasases/moduloases/blob/master/view/edit_user_image.php).
+
