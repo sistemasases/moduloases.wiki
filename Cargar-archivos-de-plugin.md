@@ -7,20 +7,23 @@ Para efectos del block ases, hay dos momentos en los que se desea conectar con d
 Para guardar los archivos, por el momento se estan usando los formularios de moodle, los cuales implementan funcionalidades especificas para almacenamiento de archivos, como puede verse en el formulario de actualizacion de   [imagen de suario](https://github.com/sistemasases/moduloases/blob/master/classes/mdl_forms/UserImageForm.php), donde se hace uso de el campo de tipo filepicker, para mas información acerca de Form API visita [el siguiente enlace.](https://docs.moodle.org/dev/Form_API).
 
 Un ejemplo de el manejo logico visto de manera bastante básica que moodle le permite gestionar a un bloque o plugin es el siguiente
-`block_ases/`
-   `--file_area`
-       `--unique_item_id(user_id)`
-           `image.png`
-       `--unique_item_id(user_id)`
-           `image.png`
-       `--unique_item_id(user_id)`
-           `image.gift`
-    `--custom_file_area1/`
-    `...`
-    `--custom_file_areaN`
+block_ases/ 
+   --file_area
+       --unique_item_id(user_id)
+           image.png
+       --unique_item_id(user_id)
+           image.png
+       --unique_item_id(user_id)
+           image.gift
+    --custom_file_area1/
+    ...
+    --custom_file_areaN
 Para almacenar un archivo se necesita conocer el nombre de el plugin, el contexto de el plugin y en que file area se desea almacenar, ademas se debe conocer un identificador unico de item el cual le de nombre a la carpeta (logica) en la cual se va a almacenar.
 
 Por ejemplo, si se desea adicionar una imagen de usuario para el usuario con id 8000 el codigo seria el siguiente:
 `file_save_draft_area_files($form_data->imagefile, $contextblock->id, 'block_ases', 'profile_image', $ases_user_id);`
  Donde image file es una imagen obtenida de un formulario enviado por el usuario, `$contextblock->id` es el contexto del bloque ases, profile_image es el file area de las imagenes de usuario y por ultimo el identificador unico es el id de el usuario ases, para ver un ejemplo real de como almacenar un archivo visite [visite ](https://github.com/sistemasases/moduloases/blob/master/view/edit_user_image.php).
 
+Para servir los archivos se debe editar la funcion `block_ases_pluginfile` [lib](https://github.com/sistemasases/moduloases/blob/master/lib.php) de el bloque ases, donde lo que restaria por hacer seria adicionar el nombre de el file area a el array `$file_areas`, si desea hacer una validacion exaustiva para el acceso a ciertas file areas debe escribir la validacion de acceso y llamarlo dentro de el metodo `block_ases_pluginfile`.
+
+Para obtener los archivos debe seguir el formato de URL `$CFG->wwwroot/pluginfile.php/$forumcontextid/mod_forum/post/$postid/image.jpg`, o usar la función `make_pluginfile_url` tal y como se muestra en el metodo `get_URL_profile_image` de [AsesUser](https://github.com/sistemasases/moduloases/blob/master/classes/AsesUser.php)
