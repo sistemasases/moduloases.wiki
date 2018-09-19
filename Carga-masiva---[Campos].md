@@ -1,0 +1,1 @@
+Actualiza User: [ Documento	Código(Usando el 20)	Código del plan	Jornada	Sede ]
