@@ -54,6 +54,19 @@ Todos los metodos de consulta son estaticos, es decir, se acceden por medio de p
 - ```get_all```: Obtiene todos los objetos de la base de datos.
 - ```get_by(array $conditions, ...)```: Obtiene los objetos de la base de datos que cumplen con las condiciones dadas en el array clave-valor $conditions, cada llave de dicho array es un campo de columna, mientras que los valores son condiciones de igualdad a cumplir, así, si se desea obtener el municipio con nombre 'CALI' se debe ejecutar el metodo
 ```php
-Municipio::get_by(array('nombre'=>'CALI');
+$municipios = Municipio::get_by(array('nombre'=>'CALI');
 ```
-- ```_get_options($fields, ...) 
+- ```_get_options($fields, ...) ```: Obtiene un array clave valor, la clave y el valor son columnas de la tabla llamada y estan especificados en la variable `fields`.
+##### _get_options es altamente utilizado para llenar selects en formularios HTML.
+Suponga que queremos tener un array clave valor de municipio, donde la clave sea el id de el municipio y el valor sea el nombre de el municipio, con el fin de rellenar un select de un formulario de municipios, para esto
+debemos ejecutar el siguiente codigo:
+```php
+$options = Municipio::_get_options('id,nombre');
+```
+Con lo cual, podemos tener un caso de pruebas similar al siguiente:
+```php
+$options = Municipio::_get_options('id,nombre', 'nombre');
+$options_slice = array_slice($options, 0, 3);
+$this->assertEqual($options_slice, array(14=>'ABEJORRAL', 832=>'ABREGO', 15=>'ABRIAQUÍ'));
+```
+De el anterior ejemplo, podemos ver que hemos usado un segundo argumento para llamar a `_get_options`, este indica por que columna debe ir ordenada la consulta, esta columna debe ser una de las dos indicadas en `$fields`.
