@@ -19,5 +19,33 @@ La base de la que todo parte es la clase [BaseDAO](https://github.com/sistemasas
 Contiene también los metodos necesarios para hacer validaciones basicas sobre un objeto, con su propio formato de errores.
 
 ## Crear instancias de BaseDAO para una tabla especifica.
-Suponga  
- 
+Suponga que desea crear una clase que pueda acceder a la tabla `talentospilos_municipio` por medio de la clase BaseDAO, en este caso debera crear una clase con el nombre que prefiera y hacer que extienda de BaseDAO, además de hacer que cada propiedad publica de esta corresponda a una columna en la base de datos de la tabla `talentospilos_municipio`.
+
+Para este punto tendriamos algo como lo siguiente:
+```php
+<?php
+require_once('BaseDAO.php');
+class Municipio extends BaseDAO  {
+    public $id;
+    public $codigodivipola;
+    public $cod_depto;
+    public $nombre;
+```
+Aunque hace falta algo, el nombre de la tabla que se esta mapeando, esto se hace por medio de el metodo `get_table_name` la cual es una función que se debe implementar obligatoria mente (la única función obligatoria de BaseDAO), el cual se llamara al momento de ejecutar métodos referentes al CRUD.
+```php
+ <?php
+require_once('BaseDAO.php');
+class Municipio extends BaseDAO  {
+    public $id;
+    public $codigodivipola;
+    public $cod_depto;
+    public $nombre;
+
+    public static function get_table_name(): string {
+        return 'talentospilos_municipio';
+    }
+```
+Con esto listo, es posible acceder a cualquier método que se base en consultas sobre municipios, al igual que es posible crear municipios por medio de la función `save`.
+
+## Métodos de consulta:
+- ```get_all()```
