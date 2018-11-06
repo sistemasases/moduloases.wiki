@@ -23,6 +23,8 @@ Contiene también los metodos necesarios para hacer validaciones basicas sobre u
 ## Crear instancias de BaseDAO para una tabla especifica.
 Suponga que desea crear una clase que pueda acceder a la tabla `talentospilos_municipio` por medio de la clase BaseDAO, en este caso debera crear una clase con el nombre que prefiera y hacer que extienda de BaseDAO, además de hacer que cada propiedad publica de esta corresponda a una columna en la base de datos de la tabla `talentospilos_municipio`.
 
+* Note que se ha dicho que cada propiedad publica debe corresponder con una columna en la base de datos, no pasa lo mismo con las propiedades privadas, estas pueden ser cualquier cantidad y tener cualquier nombre.
+
 Para este punto tendriamos algo como lo siguiente:
 ```php
 <?php
@@ -30,6 +32,8 @@ require_once('BaseDAO.php');
 class Municipio extends BaseDAO  {
     public $id;
     public $codigodivipola;
+    private $custom_property1;
+    private $this_not_should_have_a_column_name;
     public $cod_depto;
     public $nombre;
 ```
@@ -49,7 +53,11 @@ class Municipio extends BaseDAO  {
 ```
 Con esto listo, es posible acceder a cualquier método que se base en consultas sobre municipios, al igual que es posible crear municipios por medio de la función `save`.
 
-## Métodos de consulta:
+Un municipio puede ser creado de cualquier array o objeto con almenos una propiedad compartida entre el y la clase por medio de el constructor o por medio de el metodo `make_from($object_or_array)`, sin embargo si el objeto o array tiene ninguna propiedad compartida con la clase objetivo, se activara un `throw` de tipo `ErrorException` con el mensaje indicando el error.
+
+
+
+## Métodos de lectura (consultas select):
 Todos los metodos de consulta son estaticos, es decir, se acceden por medio de por ejemplo `Municipio::get_all()`, e igualmente cada metodo de consulta obtiene instancias de tipo `Municipio`.
 - ```get_all```: Obtiene todos los objetos de la base de datos.
 - ```get_by(array $conditions, ...)```: Obtiene los objetos de la base de datos que cumplen con las condiciones dadas en el array clave-valor $conditions, cada llave de dicho array es un campo de columna, mientras que los valores son condiciones de igualdad a cumplir, así, si se desea obtener el municipio con nombre 'CALI' se debe ejecutar el metodo
@@ -69,4 +77,7 @@ $options = Municipio::_get_options('id,nombre', 'nombre');
 $options_slice = array_slice($options, 0, 3);
 $this->assertEqual($options_slice, array(14=>'ABEJORRAL', 832=>'ABREGO', 15=>'ABRIAQUÍ'));
 ```
-De el anterior ejemplo, podemos ver que hemos usado un segundo argumento para llamar a `_get_options`, este indica por que columna debe ir ordenada la consulta, esta columna debe ser una de las dos indicadas en `$fields`.
+De el anterior ejemplo, podemos ver que hemos usado un segundo argumento para llamar a `_get_options`, este indica por que columna debe ir ordenada la consulta, esta columna debe ser una de las dos indicadas en `$fields`. Para la referencia completa de `_get_options`, visite [BaseDAO](https://github.com/sistemasases/moduloases/blob/master/classes/DAO/BaseDAO.php).
+
+## Metodos de guardado (insert or update)
+
