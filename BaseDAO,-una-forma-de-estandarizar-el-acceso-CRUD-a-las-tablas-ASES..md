@@ -1,3 +1,5 @@
+### Todo lo aquí explicado es una vista general de lo que los objetos extendiendo de BaseDAO pueden hacer, por tanto, para utilizarla en todo su potencial es altamente recomendado que se le de un vistazo a el código fuente, o bien se haga uso de un buen IDE para PHP el cual autocomplete metodos y funciones disponibles en el código y que muestre de buena forma los comentarios PHP en formato MD, BaseDAO esta lo suficientemente comentada para su uso con solamente leer la documentación de los metodos, pero sin un buen IDE no es posible sacarle provecho a dicha documentación.
+
 ## Estado actual
 
 Moodle ofrece una manera sencilla y rápida para acceder a la base de datos, sin embargo el echo de que sea un acceso sencillo y rápido es solo cierto si el acceso a la base de datos se utilizara en contadas veces, y no se necesitara un tratamiento de los datos obtenidos de la BD demasiado elaborado, ni una validación exhaustiva de dichos datos.
@@ -48,4 +50,10 @@ class Municipio extends BaseDAO  {
 Con esto listo, es posible acceder a cualquier método que se base en consultas sobre municipios, al igual que es posible crear municipios por medio de la función `save`.
 
 ## Métodos de consulta:
-- ```get_all()```
+Todos los metodos de consulta son estaticos, es decir, se acceden por medio de por ejemplo `Municipio::get_all()`, e igualmente cada metodo de consulta obtiene instancias de tipo `Municipio`.
+- ```get_all```: Obtiene todos los objetos de la base de datos.
+- ```get_by(array $conditions, ...)```: Obtiene los objetos de la base de datos que cumplen con las condiciones dadas en el array clave-valor $conditions, cada llave de dicho array es un campo de columna, mientras que los valores son condiciones de igualdad a cumplir, así, si se desea obtener el municipio con nombre 'CALI' se debe ejecutar el metodo
+```php
+Municipio::get_by(array('nombre'=>'CALI');
+```
+- ```_get_options($fields, ...) 
