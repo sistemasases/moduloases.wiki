@@ -30,6 +30,10 @@ file_save_draft_area_files($form_data->imagefile, $contextblock->id, 'block_ases
 
 Para servir los archivos se debe editar la funcion `block_ases_pluginfile` [lib](https://github.com/sistemasases/moduloases/blob/master/lib.php) de el bloque ases, donde lo que restaria por hacer seria adicionar el nombre de el file area a el array `$file_areas`, si desea hacer una validacion exaustiva para el acceso a ciertas file areas debe escribir la validacion de acceso y llamarlo dentro de el metodo `block_ases_pluginfile`.
 
-Para obtener los archivos debe seguir el formato de URL similar al siguiente ejemplo (se detalla en la pagina de File API de moodle) `$CFG->wwwroot/pluginfile.php/$forumcontextid/mod_forum/post/$postid/image.jpg`, o usar la función `make_pluginfile_url` tal y como se muestra en el metodo `get_URL_profile_image` de [AsesUser](https://github.com/sistemasases/moduloases/blob/master/classes/AsesUser.php).
+Para obtener los archivos debe seguir el formato de URL similar al siguiente ejemplo (se detalla en la pagina de File API de moodle).
+ ```php
+$CFG->wwwroot/pluginfile.php/$forumcontextid/mod_forum/post/$postid/image.jpg
+```
+ o usar la función `make_pluginfile_url` tal y como se muestra en el metodo `get_URL_profile_image` de [AsesUser](https://github.com/sistemasases/moduloases/blob/master/classes/AsesUser.php).
 
 Adicionalmente tenga en cuenta que existen más formas de almacenar items y de publicarlos (no esta limitado a moodle forms y crear y visualizar no son las unicas funciones que existen sobre los archivos), este documento no intenta cubrir todas las posibles funcionalidades de moodle File API y se hace mension de los limitantes de esta corta explicacion.
