@@ -23,8 +23,12 @@ block_ases/
 Para almacenar un archivo se necesita conocer el nombre de el plugin, el contexto de el plugin y en que file area se desea almacenar, ademas se debe conocer un identificador unico de item el cual le de nombre a la carpeta (logica) en la cual se va a almacenar.
 
 Por ejemplo, si se desea adicionar una imagen de usuario para el usuario con id 8000 el codigo seria el siguiente:
-`file_save_draft_area_files($form_data->imagefile, $contextblock->id, 'block_ases', 'profile_image', $ases_user_id);`
- Donde image file es una imagen obtenida de un formulario enviado por el usuario, `$contextblock->id` es el contexto del bloque ases, profile_image es el file area de las imagenes de usuario y por ultimo el identificador unico es el id de el usuario ases, para ver un ejemplo real de como almacenar un archivo visite [visite ](https://github.com/sistemasases/moduloases/blob/master/view/edit_user_image.php).
+```php
+<?php
+file_save_draft_area_files($form_data->imagefile, $contextblock->id, 'block_ases', 'profile_image', $ases_user_id);
+?>
+```
+ Donde image file es una imagen obtenida de un formulario enviado por el usuario, ```php $contextblock->id``` es el contexto del bloque ases, profile_image es el file area de las imagenes de usuario y por ultimo el identificador unico es el id de el usuario ases, para ver un ejemplo real de como almacenar un archivo visite [visite ](https://github.com/sistemasases/moduloases/blob/master/view/edit_user_image.php).
 
 Para servir los archivos se debe editar la funcion `block_ases_pluginfile` [lib](https://github.com/sistemasases/moduloases/blob/master/lib.php) de el bloque ases, donde lo que restaria por hacer seria adicionar el nombre de el file area a el array `$file_areas`, si desea hacer una validacion exaustiva para el acceso a ciertas file areas debe escribir la validacion de acceso y llamarlo dentro de el metodo `block_ases_pluginfile`.
 
