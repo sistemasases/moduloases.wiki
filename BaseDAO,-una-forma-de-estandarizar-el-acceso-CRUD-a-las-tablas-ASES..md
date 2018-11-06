@@ -13,5 +13,11 @@ Por la naturaleza de el plugin ASES y moodle se hace a un lado la solución de u
 
 La opción más viable ha sido construir un híbrido entre los conceptos de DAO y la sintaxis de django ORM, con esto en mente, el resultado fue una unificación de la descripción de el objeto que mapea cada tabla de la base de datos en una clase, clase la cual tendrá sus propios métodos que permiten un ejercicio de el CRUD completo.
 
-La base de la que todo parte es la clase [BaseDAO](https://github.com/sistemasases/moduloases/blob/master/classes/DAO/BaseDAO.php) 
+### Un vistazo rapido de que es la clase BaseDAO
+La base de la que todo parte es la clase [BaseDAO](https://github.com/sistemasases/moduloases/blob/master/classes/DAO/BaseDAO.php), el cual tiene los métodos básicos de CRUD además de métodos auxiliares que indican el nombre de tabla, campos numéricos, campos requeridos, campos requeridos con valor por defecto en la base de datos, etc.
+
+Contiene también los metodos necesarios para hacer validaciones basicas sobre un objeto, con su propio formato de errores.
+
+## Crear instancias de BaseDAO para una tabla especifica.
+Suponga  
  
