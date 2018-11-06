@@ -36,7 +36,14 @@ class Municipio extends BaseDAO  {
     private $this_not_should_have_a_column_name;
     public $cod_depto;
     public $nombre;
+
+   function get_numeric_fields(): array {
+        return array('cod_depto', 'codigodivipola'); 
+   }
+...
 ```
+Cabe resaltar que la función `get_numeric_fields()` es opcional, sin embargo si se desea tener una validación correcta de los valores numéricos, es indispensable implementar dicha función, así cuando se desee guardar el objeto este impedirá que se ejecute algo en la base de datos si los campos numéricos son incorrectos.
+
 Aunque hace falta algo, el nombre de la tabla que se esta mapeando, esto se hace por medio de el metodo `get_table_name` la cual es una función que se debe implementar obligatoria mente (la única función obligatoria de BaseDAO), el cual se llamara al momento de ejecutar métodos referentes al CRUD.
 ```php
  <?php
@@ -50,6 +57,7 @@ class Municipio extends BaseDAO  {
     public static function get_table_name(): string {
         return 'talentospilos_municipio';
     }
+...
 ```
 Con esto listo, es posible acceder a cualquier método que se base en consultas sobre municipios, al igual que es posible crear municipios por medio de la función `save`.
 
@@ -96,4 +104,17 @@ $this->assertEqual($options_slice, array(14=>'ABEJORRAL', 832=>'ABREGO', 15=>'AB
 De el anterior ejemplo, podemos ver que hemos usado un segundo argumento para llamar a `_get_options`, este indica por que columna debe ir ordenada la consulta, esta columna debe ser una de las dos indicadas en `$fields`. Para la referencia completa de `_get_options`, visite [BaseDAO](https://github.com/sistemasases/moduloases/blob/master/classes/DAO/BaseDAO.php).
 
 ## Metodos de guardado (insert or update)
+- `save()`: Dada una instancia de un `Municipio`, se puede llamar en cualquier momento el metodo `save()`, el cual funciona como un insert or update, si la instancia de `Municipio` tiene un atributo llamado `id` y este tiene un valor, se actualizara este registro en la base de datos donde el `id`corresponda, haciendo las veces de `update`, si no tiene, se ejecutara un `insert` y el `id` de el nuevo objeto sera asignado a la instancia de `Municipio`.
+
+Lo anterior solo sucedera si el objeto es valido, el metodo `save()` siempre ejecutara el metodo `valid()`, si la instancia no es válida, entonces se retornara `false` y no se enviara ningún dato a la base de datos, adicionalmente los errores se podran extraer usando el metodo `get_errors()`. Para ampliar la información valla a la sección de **Validación**.
+```php
+<?php
+$municipio = new Municipio(array('codigodivipola' => 1 , 'cod_depto' => 1, 'nombre'=> 'CALI'));
+$municipio.save(); // true es retornado, el registro es creado en la base de datos y $municipio->id es inicializado
+$municipio_invalido = new Municipio(array('codigodivipola' => 'im_not_a_number' , 'cod_depto' => 1, 'nombre'=> 'CALI'));
+$municipio_invalido.save() // false es retornado, no se envia nada a la base de datos y `get_errors()` indicara exactamente que no es correcto. Vea `BaseDAO->_errors` y `BaseDAO->_errors_object` para mas información
+$cali = Municipio.get_by(array('nombre'=>'CALI'));
+$cali->codigodivipola = 9;
+$cali->save(); // true es retornado, el registro es actualizado en la base de datos
+```
 
