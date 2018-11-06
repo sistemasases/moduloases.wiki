@@ -6,6 +6,12 @@ Moodle ofrece una manera sencilla y rápida para acceder a la base de datos, sin
 Si se obtienen en un momento dado todos los registros de la tabla talentospilos_usuario usando los métodos ofrecidos por moodle, no existe forma de inferir que atributos dicho objeto tendrá, lo que implica un conocimiento por parte de el desarrollador muy amplio de que columnas tiene cada tabla de la base de datos, o bien una permanente consulta de el esquema de la base de datos para ver que columnas tiene una tabla particular .
 
 Si se tiene en un momento dado un objeto que se quiere almacenar en la tabla talentospilos_usuario, usando los métodos ofrecidos por moodle, esto es sencillo y rápido siempre y cuando el objeto sea completamente válido para ser almacenado, si hay algo que va mal, los metodos por defecto indicaran que existe un problema con la base de datos y hará falta un proceso de debugeo que implica mirar logs de el sistema o activar el modo desarrollador, lo cual no es presisamente util si se quieren subir datos de forma masiva (usando csv por ejemplo) o si se quiere hacer un API para crear registros en la base de datos.
+Actualmente, la mayoría de sistemas ofrecen soluciones a estos problemas comunes, haciendo uso de ORM o de DAO, siendo esta ultima forma menos utilizada por los sistemas que estan construidos sobre framework y mucho más usada por los sistemas construidos  sin utilizar frameworks.
 
 ## Solución 
+Por la naturaleza de el plugin ASES y moodle se hace a un lado la solución de usar un ORM elaborado, ya que aumentaría la lógica y dependencia de el proyecto a un sistema muy grande y complejo (como lo es ORM), razón por la cual se ha optado por una solución más liviana y menos dependiente de terceros.
 
+La opción más viable ha sido construir un híbrido entre los conceptos de DAO y la sintaxis de django ORM, con esto en mente, el resultado fue una unificación de la descripción de el objeto que mapea cada tabla de la base de datos en una clase, clase la cual tendrá sus propios métodos que permiten un ejercicio de el CRUD completo.
+
+La base de la que todo parte es la clase [BaseDAO](https://github.com/sistemasases/moduloases/blob/master/classes/DAO/BaseDAO.php) 
+ 
