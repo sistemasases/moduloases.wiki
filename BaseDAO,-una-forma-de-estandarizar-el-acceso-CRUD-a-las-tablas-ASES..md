@@ -53,9 +53,25 @@ class Municipio extends BaseDAO  {
 ```
 Con esto listo, es posible acceder a cualquier método que se base en consultas sobre municipios, al igual que es posible crear municipios por medio de la función `save`.
 
-Un municipio puede ser creado de cualquier array o objeto con almenos una propiedad compartida entre el y la clase por medio de el constructor o por medio de el metodo `make_from($object_or_array)`, sin embargo si el objeto o array tiene ninguna propiedad compartida con la clase objetivo, se activara un `throw` de tipo `ErrorException` con el mensaje indicando el error.
+Un municipio puede ser creado de cualquier array o objeto con almenos una propiedad compartida entre el y la clase `Municipio` por medio de el constructor o por medio de el metodo `make_from($object_or_array)`, sin embargo si el objeto o array no tiene ninguna propiedad compartida con la clase `Municipio`, se activara un `throw` de tipo `ErrorException` con el mensaje indicando el error.
 
+Adicionalmente, si el objeto o array del que se desea construir el `Municipio` tiene almenos una propiedad compartida con `Municipio` y otras propiedades que no corresponden a columnas de la tabla `Municipio`, el municipio sera creado, y solo aquellas propiedades que sean compartidas con el objeto o array serán asignadas.
 
+* Caso de prueba:
+```php
+<?php
+$std_municipio = new stdClass();
+$std_municipio->nombre = 'CALI';
+$array_municipio = new array('nombre' => 'CALI');
+$municipio_from_array = new Municipio();
+$municipio_from_array->make_from($array_municipio);
+$municipio_from_object = new Municipio($std_municipio);
+$this->assertEqual($municipio_from_object , $municipio_from_array); // true
+
+$person = array ('age'=>54, 'nombre' => 'CALI', 'lastname'=>'Cordoba');
+$municipio_from_any = new Municipio($person);
+$this->assertEqual($municipio_from_object , $municipio_from_any); // true
+```
 
 ## Métodos de lectura (consultas select):
 Todos los metodos de consulta son estaticos, es decir, se acceden por medio de por ejemplo `Municipio::get_all()`, e igualmente cada metodo de consulta obtiene instancias de tipo `Municipio`.
