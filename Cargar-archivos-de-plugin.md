@@ -4,7 +4,7 @@ Para ver información detallada de el File API de moodle visita [la siguiente UR
 
 Para efectos del block ases, hay dos momentos en los que se desea conectar con dicha API, al momento de guardar los archivos y al momento de recuperarlos por medio de una URL.
 
-Para guardar los archivos, por el momento se estan usando los formularios de moodle, los cuales implementan funcionalidades especificas para almacenamiento de archivos, como puede verse en el formulario de actualizacion de   [imagen de suario](https://github.com/sistemasases/moduloases/blob/master/classes/mdl_forms/UserImageForm.php), donde se hace uso de el campo de tipo filepicker, para mas información acerca de Form API visita [el siguiente enlace.](https://docs.moodle.org/dev/Form_API).
+Para guardar los archivos, por el momento se estan usando los formularios de moodle, los cuales implementan funcionalidades especificas para almacenamiento de archivos, como puede verse en el formulario de actualizacion de   [imagen de suario](https://github.com/sistemasases/moduloases/blob/master/classes/mdl_forms/user_image_form.php), donde se hace uso de el campo de tipo filepicker, para mas información acerca de Form API visita [el siguiente enlace.](https://docs.moodle.org/dev/Form_API).
 
 Un ejemplo de el manejo logico visto de manera bastante básica que moodle le permite gestionar a un bloque o plugin es el siguiente
 <pre>
