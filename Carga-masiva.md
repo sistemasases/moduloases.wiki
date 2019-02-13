@@ -214,6 +214,49 @@ El segundo argumento de la función `add_error` tiene el nombre `$fieldname`, se
 Este argumento se usa principalmente al momento de mostrar los datos en el dataTable, si es correctamente usado, el campo será **resaltado** y el mensaje de error aparecerá por sobre la celda en el dataTable.
 Si no ingresa el argumento `$fieldname`, de todas formas el error aparecerá en la tabla de resumen de mensajes, seguramente en la columna de Errores.
 
+Si tiene muchos errores que validar, o la validación es especialmente compleja, o construir el mensaje de error necesita de más de una linea de codigo, puede preferir mover la validación a un metodo privado para mantener la función `valid`, y su salud :face_with_thermometer: de forma controlada.
+
+```
+class HistoriaAcademicaEI extends Validable {
+    use validate_object_fields;
+    public $periodo;
+    /**
+     * @see usuario.id
+     */
+    public $id_usuario_ases;
+    public $nota;
+    public function define_field_validators(): stdClass
+    {
+        /** @var  $field_validators HistoriaAcademicaEI */
+        $field_validators = new stdClass();
+        $field_validators->id_usuario_ases = [FieldValidators::required(), FieldValidators::numeric()];
+        $field_validators->nota = [
+            FieldValidators::required(),
+            FieldValidators::numeric(),
+            FieldValidators::between(0,5)];
+        return $field_validators;
+    }
+    private function validar_id_usuario_ases() {
+        $user_exists = AsesUser::exists(array(AsesUser::ID => $this->id_usuario_ases));
+        if(!$user_exists) {
+            $this->add_error("El usuario con id $this->id_usuario_ases no existe en la tabla talentospilos_usuario", 'id_usuario_ases');
+            return false;
+        } else {
+            return true;
+        }
+
+    }
+    public function valid(): bool
+    {
+        $parent_valid = parent::valid(); 
+        $usuario_ases_valido = $this->validar_id_usuario_ases();
+        return $parent_valid && $usuario_ases_valido;
+
+    }
+}
+```
+**Ahora bien, `  $parent_valid = parent::valid(); ` siempre debe ser ejecutado al inicio de el metodo, tal y como dicen las buenas practicas de la herencia y la sobrecarga de metodos.***
+
 
 > - Definiendo la clase de objetos que vamos a manejar
 
