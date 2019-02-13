@@ -70,12 +70,27 @@ $api->post("$carga_historia_academica/:cohort_id/:instance_id", function($args) 
 $api->run();
 ```
 
-Con el codigo anterior nos aseguramos que el API de carga masiva reciba los datos enviados desde el frontend, sin embargo quien los procesa es el proximo tema a tratar.
+Con el codigo anterior nos aseguramos que el API de carga masiva reciba los datos enviados desde el frontend, sin embargo quien los procesa, `HistoriaAcademicaEIManager` es el proximo tema a tratar.
 
-- Objetos de origen externo (ExternInfo)
+- Manager de información externa (`ExternInfoManager`)
+
+Una vez terminado el paso anterior, ya tenemos la interfaz para cargar el formulario, y ya se esta recibiendo la información (un formulario con un input tipo file) el cual debe procesarse, en este punto, es posible obtener este archivo de la variable global `$_FILES`, sin embargo esto es demaciado trabajo para realizar de forma manual, además de ser un codigo bastante reusable.
+Para encargarnos de esto, tenemos a la clase `ExternInfoManager`, la cual provee, bajo la ejecución de el metodo `execute` la lectura de el archivo, la validación general de el tipo de archivo y otras validaciones relacionadas a la variable `$_FILES` y a como llega este por medio de la petición AJAX.
+**Adicionalmente se validan los headers de el archivo recibido, esto se explicara en detalle más adelante**
+Todo esto es abstracto y se obtiene al momento de crear la clase `HistoriaAcademicaEIManager`
+```php
+class HistoriaAcademicaEIManager extends ExternInfoManager
+{
+    public __construct() {
+        parent::__construct(HistoriaAcademicaEI::get_class_name());
+    }
+}
+```
+
+> - Objetos de origen externo (ExternInfo)
 
 
-- Manager de información externa (ExternInfoManager)
+
 > - Definiendo la clase de objetos que vamos a manejar
 
  
