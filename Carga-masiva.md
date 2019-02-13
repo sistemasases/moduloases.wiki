@@ -1,8 +1,12 @@
 # Carga masiva centralizada
 ## Conocimientos previos necesarios
 - Ases API
+- Validable
 - Ases DAO
 - Herencia PHP
+> Pede visitar el siguiente [enlace](http://php.net/manual/es/language.oop5.inheritance.php)
+- Traits PHP 
+> Puede visitar el siguiente [enlace](http://php.net/manual/es/language.oop5.traits.php)
 > Pede visitar el siguiente [enlace](http://php.net/manual/es/language.oop5.inheritance.php)
 - Namespaces PHP
 > Pueve visitar el siguiente enlace [enlace](http://php.net/manual/es/language.namespaces.php)
@@ -89,6 +93,82 @@ class HistoriaAcademicaEIManager extends ExternInfoManager
 
 > - Objetos de origen externo (ExternInfo)
 
+En el codigo anterior podra notar que el constructor es algo extraño, esta haciendo uso de una clase llamada `HistoriaAcademicaEI` y esta usando un metodo estatico para el metodo `get_class_name()`.
+Todo esto puede resultar sumamente extraño, por lo que podra preguntarse que esta sucediendo aquí :cry: , pero no se preocupe, no es tan terrible como parece.
+`HistoriaAcademicaEI` cumple el importante rol de describir cada fila de el archivo CSV, en otras palabras es el que permite la ya mencionada validación de los headers de el archivo CSV que se va a subir, `ExternInfoManager` se encarga de comparar las propiedades <b>publicas</b> de la clase `HistoriaAcademicaEI` y los headers de el archivo CSV.
+En caso de que resulte ser que los headers y las propiedades publicas de la clase, un error sera retornado, no se preocupe, todo será manejado por defecto por usted (incluso, y sobre todo en la vista de carga de el archivo), aunque puede sobrecargar algunos metodos de `ExternInfoManager` si desea algún comportamiento diferente.
+
+**Los atributos privados y protegidos de la clase no intervienen en la validación de el archivo CSV, por lo que puede añadirlos o quitarlos de la clase `HistoriaAcademicaEI` y esto no implicara nada en la validación de el archivo CSV subido**
+
+Por ejemplo, teniendo la clase `HistoriaAcademicaEI` como la siguiente:
+
+```php
+class HistoriaAcademicaEI {
+public $periodo;
+/**
+* @see usuario.id
+*/
+public $id_usuario_ases;
+public $nota;
+}
+```
+el csv ingresado debera ser de la siguiente manera: 
+_________________________
+|periodo|id_usuario_ases|nota|
+¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
+de otra forma, sera retornado un error indicando que headers faltan, y cuales sobran, por supuesto la base de datos no se tocara :face_with_head_bandage:.
+Sin embargo, podria ser problematico pasar a hacer cualquier movida en la base de datos sin antes revisar cualquier cosa que posiblemente pueda causar un error fatal, para esto, puede usar distintas formas de validación, una de ellas es la validación basica de las propiedades, es decir chequear que las propiedades sean numericas, con cierta longitud si son strings, propiedades requeridas, etc.
+La idea en sentido general es que `HistoriaAcademicaEI` sea un objeto validable, para eso existe la clase `Validable`
+```php
+class HistoriaAcademicaEI extends Validable {
+public $periodo;
+/**
+* @see usuario.id
+*/
+public $id_usuario_ases;
+public $nota;
+}
+```
+Para todos aquellos errores basicos de campos que ya se mencionaron existe el trait `validate_object_fields`, así nuestra clase `HistoriaAcademicaEI` quedará
+```php
+class HistoriaAcademicaEI extends Validable {
+ use validate_object_fields;
+public $periodo;
+/**
+* @see usuario.id
+*/
+public $id_usuario_ases;
+public $nota;
+}
+```
+Para las validaciones básicas de propiedades aún nos hace falta un paso importante, mencionar que hace válidos nuestros campos `$nota, $periodo y $id_usuario_ases`, para eso existe el metodo `define_field_validators()` el cual esta echo para hacer exactamente eso.
+```php
+class HistoriaAcademicaEI extends Validable {
+    use validate_object_fields;
+    public $periodo;
+    /**
+     * @see usuario.id
+     */
+    public $id_usuario_ases;
+    public $nota;
+    public function define_field_validators(): stdClass
+    {
+        /** @var  $field_validators HistoriaAcademicaEI */
+        $field_validators = new stdClass();
+        $field_validators->id_usuario_ases = [FieldValidators::required(), FieldValidators::numeric()];
+        $field_validators->nota = [
+            FieldValidators::required(), 
+            FieldValidators::numeric(),
+            FieldValidators::between(0,5)];
+        return $field_validators;
+    }
+}
+```
+Con esto, se estará haciendo una validación básica de las filas de el archivo CSV, al igual que antes, el sistema se encargará por usted de detectar los errores y mostrarlos en la interfaz gráfica y por supuesto *la base de datos no será tocada*, trate de pensar en el modelo **declarativo**, usted solo defina como debe ser, internamente se validara y mostrara si algo no concuerda con lo que usted ha dicho.
+No es requerido usar el trait  `validate_object_fields`, sientase libre de validar las cosas en el metodo `valid` de 
+`HistoriaAcademicaEI` (heredado de la clase `Validable`), siempre y cuando use el metodo `add_error` de forma correcta, tendrá el mismo efecto que lo logrado con el trait `validate_object_fields` y el metodo `define_field_validators`.
+
+Por supuesto, las validaciones siempre van más allá de simples validaciones de campos, probablemente desee verificar la existencia o no existencia de ciertos valores en la base de datos, para eso puede sobrecargar el metodo `valid` definido de `HistoriaAcademicaEI`.
 
 
 > - Definiendo la clase de objetos que vamos a manejar
