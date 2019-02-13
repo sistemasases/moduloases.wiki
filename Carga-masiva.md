@@ -216,7 +216,7 @@ Si no ingresa el argumento `$fieldname`, de todas formas el error aparecerá en 
 
 Si tiene muchos errores que validar, o la validación es especialmente compleja, o construir el mensaje de error necesita de más de una linea de codigo, puede preferir mover la validación a un metodo privado para mantener la función `valid`, y su salud :face_with_thermometer: de forma controlada.
 
-```
+```php
 class HistoriaAcademicaEI extends Validable {
     use validate_object_fields;
     public $periodo;
@@ -257,7 +257,7 @@ class HistoriaAcademicaEI extends Validable {
 ```
 **Ahora bien, `  $parent_valid = parent::valid(); ` siempre debe ser ejecutado al inicio de el metodo, tal y como dicen las buenas practicas de la herencia y la sobrecarga de metodos.***
 
+Volviendo al tema de `HistoriaAcademicaEIManager` aún hay algo por hacer, y eso será establecer la forma en que se guardarán los datos.
 
-> - Definiendo la clase de objetos que vamos a manejar
 
  
