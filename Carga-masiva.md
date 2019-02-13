@@ -112,10 +112,11 @@ public $id_usuario_ases;
 public $nota;
 }
 ```
-el csv ingresado debera ser de la siguiente manera: 
-_________________________
-|periodo|id_usuario_ases|nota|
-¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯
+el csv ingresado debera ser de la siguiente manera: <br>
+
+| periodo | nota | id_usuario_ases |
+|---------|------|-----------------|
+
 de otra forma, sera retornado un error indicando que headers faltan, y cuales sobran, por supuesto la base de datos no se tocara :face_with_head_bandage:.
 Sin embargo, podria ser problematico pasar a hacer cualquier movida en la base de datos sin antes revisar cualquier cosa que posiblemente pueda causar un error fatal, para esto, puede usar distintas formas de validación, una de ellas es la validación basica de las propiedades, es decir chequear que las propiedades sean numericas, con cierta longitud si son strings, propiedades requeridas, etc.
 La idea en sentido general es que `HistoriaAcademicaEI` sea un objeto validable, para eso existe la clase `Validable`
