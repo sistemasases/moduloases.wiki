@@ -16,8 +16,8 @@ Las gráficas están siendo implementadas con [Chart.js](https://www.chartjs.org
 
 ![image](https://user-images.githubusercontent.com/20570884/56922527-013a2980-6a8e-11e9-8bfc-3545f0aad3c8.png)
 
-Una vez registrados los permisos pertinentes, la página donde se encuentran los reportes es la siguiente: 
-[https://campusvirtual.univalle.edu.co/moodle/blocks/ases/view/ases_graphic_reports.php?courseid=41688&instanceid=624185](https://campusvirtual.univalle.edu.co/moodle/blocks/ases/view/ases_graphic_reports.php?courseid=41688&instanceid=624185). <br />
+Una vez registrados los permisos pertinentes, la página donde se encuentran los reportes tiene la siguiente ruta: 
+[https://campusvirtual.univalle.edu.co/moodle/blocks/ases/view/ases_graphic_reports.php?courseid=XXXX&instanceid=XXXX](https://campusvirtual.univalle.edu.co/moodle/blocks/ases/view/ases_graphic_reports.php?courseid=41688&instanceid=624185). <br />
 El reporte cuenta con los filtros ASES, ICETEX y Programa Académico, además de cohorte. Los valores de dichos filtros deben ser tenidos en cuenta en cada POST request de reportes gráficos. (Revisar archivo `reports_graphics_processing.php` para mayor entendimiento).
 
 **Aplicación de filtros en la consulta SQL a la BD:**
