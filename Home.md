@@ -1,4 +1,4 @@
-# Módulo ASES
+# Lineamientos Módulo ASES
 Es un plugin de moodle de tipo bloque, que está diseñado para sistematizar el proceso de seguimiento estudiantil que se realiza dentro de la estrategia ASES. Es una aplicación web que sirve para gestionar la información de la estrategia ASES. El Módulo ASES permite:
 * Gestión de usuarios pertenecientes a la estrategia, cada uno con sus respectivos roles.
 * Registrar en detalle todo el proceso socioeducativo que se le hace a los beneficiarios del programa.
@@ -11,10 +11,11 @@ El proyecto se divide en las siguientes carpetas:
 * view
 * style
 * templates
+* Core
 
 ## Managers
 - Para los archivos *lib*:
-  * Para los prefijos del manager usar pref_
+  * El prefijo para los archivos debe ser: pref_*
   * Las funciones internas deben iniciar con guión bajo ( _ )
 
 - Para los archivos *api*:
@@ -24,9 +25,24 @@ El proyecto se divide en las siguientes carpetas:
   * El api sólo puede llamar a su lib (no puede llamar a otro lib)
   * Comentar la función, incluir parámetros y validaciones
 
-## amd
+## Amd
 
 
-## CORE
+## Core
+* En esta carpeta se incluyen archivos por consenso general (Security, Core_DB, Formularios, Periodo)
+* Las funciones deben utilizar sólo los parámetros que ingresen
+* No modifica estados (variables)
+* El prefijo para los archivos debe ser: core_*
 
+Cada módulo se divide en un archivo de interfaz y diversas carpetas de versiones con la implementación:
+- interfaz.php
+- Carpeta de versión v1:
+  - implementación.php
+- Carpeta de versión v2:
+  - implementación.php
 
+# Glosario
+* ASES:
+* 
+
+# Pruebas
