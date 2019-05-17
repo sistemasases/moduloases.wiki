@@ -4,7 +4,6 @@ Es un plugin de moodle de tipo bloque, que está diseñado para sistematizar el 
 * Registrar en detalle todo el proceso socioeducativo que se le hace a los beneficiarios del programa.
 * Realizar reportes con el fin de mostrar información relevante respecto a los seguimientos socioeducativos.
 
-
 El proyecto se divide en las siguientes carpetas:
 * classes
 * managers
@@ -12,5 +11,22 @@ El proyecto se divide en las siguientes carpetas:
 * view
 * style
 * templates
+
+## Managers
+- Para los archivos *lib*:
+  * Para los prefijos del manager usar pref_
+  * Las funciones internas deben iniciar con guión bajo ( _ )
+
+- Para los archivos *api*:
+  * No debe tener consultas en la base de datos (no hace uso de la base de datos)
+  * No define funciones
+  * No más de tres (3) líneas
+  * El api sólo puede llamar a su lib (no puede llamar a otro lib)
+  * Comentar la función, incluir parámetros y validaciones
+
+## amd
+
+
+## CORE
 
 
