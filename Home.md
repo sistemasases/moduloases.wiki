@@ -15,7 +15,7 @@ El proyecto se divide en las siguientes carpetas:
 
 ## Managers
 - Para los archivos *lib*:
-  * El prefijo para los archivos debe ser: pref_*
+  * El prefijo para los archivos debe ser: *pref_**
   * Las funciones internas deben iniciar con guión bajo ( _ )
 
 - Para los archivos *api*:
@@ -27,17 +27,17 @@ El proyecto se divide en las siguientes carpetas:
 
 ## Amd
 * Carpeta *src*:
-  * Los componentes inician con (_)
+  * Los componentes inician con guión bajo ( _ )
   * Los archivos javascript principales de la vista deben tener el mismo nombre del *view* seguido de *_main*
   * Los archivos se deben *minificar*
 
 ## Views
 * Se debe incluir en los archivos la configuración de la vista
 * Se instancian las variables (etiquetas) que se envían por contexto desde el servidor
-* Se deben dar permisos de lectura y escritura a carpeta*archivos subidos*
+* Se deben dar permisos de lectura y escritura a carpeta *archivos subidos*
 
 ## Style
-* 
+* Dependiendo de la vista se hace el estilo para pantalla y para impresión
 
 ## Templates
 * En esta carpeta se encuentran las plantillas de vistas o componentes
@@ -50,7 +50,7 @@ El proyecto se divide en las siguientes carpetas:
 * En esta carpeta se incluyen archivos por consenso general (Security, Core_DB, Formularios, Periodo)
 * Las funciones deben utilizar sólo los parámetros que ingresen
 * No modifica estados (variables)
-* El prefijo para los archivos debe ser: core_*
+* El prefijo para los archivos debe ser: *core_**
 
 Cada módulo se divide en un archivo de interfaz y diversas carpetas de versiones con la implementación:
 - interfaz.php
