@@ -26,7 +26,25 @@ El proyecto se divide en las siguientes carpetas:
   * Comentar la función, incluir parámetros y validaciones
 
 ## Amd
+* Carpeta *src*:
+  * Los componentes inician con (_)
+  * Los archivos javascript principales de la vista deben tener el mismo nombre del *view* seguido de *_main*
+  * Los archivos se deben *minificar*
 
+## Views
+* Se debe incluir en los archivos la configuración de la vista
+* Se instancian las variables (etiquetas) que se envían por contexto desde el servidor
+* Se deben dar permisos de lectura y escritura a carpeta*archivos subidos*
+
+## Style
+* 
+
+## Templates
+* En esta carpeta se encuentran las plantillas de vistas o componentes
+* Los archivos deben tener el mismo nombre de la vista
+* Para los archivos *.mustache*:
+  * Se deben definir los permisos de la vista
+  * No se debe incluir código en javascript, ni estilos, en las plantillas
 
 ## Core
 * En esta carpeta se incluyen archivos por consenso general (Security, Core_DB, Formularios, Periodo)
@@ -42,7 +60,8 @@ Cada módulo se divide en un archivo de interfaz y diversas carpetas de versione
   - implementación.php
 
 # Glosario
-* ASES:
-* 
+* ASES: estrategia de acompañamiento y seguimiento estudiantil que brinda apoyo a estudiantes beneficiarios del gobierno.G programas del gobierno, como *Ser Pilo Paga, Generación E y condiciones de excepción.
+* Moodle:
+* Módulo en la aplicación:
 
 # Pruebas
