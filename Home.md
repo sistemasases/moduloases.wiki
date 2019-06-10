@@ -61,7 +61,7 @@ Cada módulo se divide en un archivo de interfaz y diversas carpetas de versione
 
 # Glosario
 * ASES: estrategia de acompañamiento y seguimiento estudiantil que brinda apoyo a estudiantes beneficiarios del gobierno.G programas del gobierno, como *Ser Pilo Paga, Generación E y condiciones de excepción.
-* Moodle:
+* Moodle: Es una plataforma de aprendizaje diseñada para brindar a los educadores, administradores y alumnos un único sistema sólido, seguro e integrado para crear entornos de aprendizaje personalizados. (https://docs.moodle.org/37/en/About_Moodle)
 * Módulo en la aplicación:
 
 # Pruebas
