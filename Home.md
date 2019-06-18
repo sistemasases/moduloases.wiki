@@ -4,6 +4,18 @@ Es un plugin de moodle de tipo bloque, que está diseñado para sistematizar el 
 * Registrar en detalle todo el proceso socioeducativo que se le hace a los beneficiarios del programa.
 * Realizar reportes con el fin de mostrar información relevante respecto a los seguimientos socioeducativos.
 
+Al inicio de cada función se debe incluir una descripción general de lo que esta hace y también incluir la siguiente información:  
+_@author_  
+_@see_  
+_@param_  
+_@return_  
+
+Para cambiar el servidor de pruebas de rama se deben seguir los siguientes pasos:
+
+1. Ejecutar el comando ***ssh root@direccion_ip_servidor*** (ej. *ssh root@192.168.117.40*)
+2. Desde el directorio raíz entrar a *root* y buscar el archivo ***pullAses.sh*** (aquí está la rama sincronizada con el servidor de pruebas)
+3. Modificar la línea de *moodle35_ases* con el nombre de la rama que estará en el servidor de pruebas
+
 El proyecto se divide en las siguientes carpetas:
 * classes
 * managers
