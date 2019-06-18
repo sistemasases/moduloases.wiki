@@ -65,11 +65,11 @@ El proyecto se divide en las siguientes carpetas:
 * El prefijo para los archivos debe ser: *core_**
 
 Cada módulo se divide en un archivo de interfaz y diversas carpetas de versiones con la implementación:
-- interfaz.php
+- *interfaz*.php
 - Carpeta de versión v1:
-  - implementación.php
+  - *implementación*.php
 - Carpeta de versión v2:
-  - implementación.php
+  - *implementación*.php
 
 # Glosario
 * ASES: estrategia de acompañamiento y seguimiento estudiantil que brinda apoyo a estudiantes beneficiarios del gobierno.G programas del gobierno, como *Ser Pilo Paga, Generación E y condiciones de excepción.
