@@ -39,7 +39,9 @@ El proyecto se divide en las siguientes carpetas:
 
 - Agregar Cohorte al *Reporte Icetex*:  
 Cuando se registra una cohorte nueva, cuyos estudiantes van a tener resolución Icetex, para que aparezcan en el reporte **Histórico Icetex** se debe cambiar la consulta en la función `get_array_students_with_resolution`, en el archivo `icetex_reports_lib.php`:
-  * `... WHERE cohorts.idnumber LIKE ‘SPP%’ AND ...`  
+  * `... WHERE cohorts.idnumber LIKE 'SPP%' AND ...`  
+
+  Se debe modificar esta línea e incluir el prefijo de la nueva cohorte. Esto se debe hacer también cuando se cambie el prefijo de las cohortes.  
 
 ## Amd
 * Carpeta *src*:
