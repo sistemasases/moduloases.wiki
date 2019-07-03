@@ -1,20 +1,20 @@
 # Lineamientos Módulo ASES
-Es un plugin de moodle de tipo bloque, que está diseñado para sistematizar el proceso de seguimiento estudiantil que se realiza dentro de la estrategia ASES. Es una aplicación web que sirve para gestionar la información de la estrategia ASES. El Módulo ASES permite:
+Es un plugin de moodle de tipo bloque, que está diseñado para sistematizar el proceso de seguimiento estudiantil que se realiza dentro de la estrategia ASES. Es una aplicación web que sirve para gestionar la información de la estrategia ASES. El **Módulo ASES** permite:
 * Gestión de usuarios pertenecientes a la estrategia, cada uno con sus respectivos roles.
 * Registrar en detalle todo el proceso socioeducativo que se le hace a los beneficiarios del programa.
 * Realizar reportes con el fin de mostrar información relevante respecto a los seguimientos socioeducativos.
 
 Al inicio de cada función se debe incluir una descripción general de lo que esta hace y también incluir la siguiente información:  
-_@author_  
-_@see_  
-_@param_  
-_@return_  
+``@author``  
+``@see``  
+``@param``  
+``@return``  
 
 Para cambiar el servidor de pruebas de rama se deben seguir los siguientes pasos:
 
-1. Ejecutar el comando ***ssh root@direccion_ip_servidor*** (ej. *ssh root@192.168.117.40*)
+1. Ejecutar el comando `ssh root@direccion_ip_servidor` (ej. `ssh root@192.168.117.40`)
 2. Desde el directorio raíz entrar a *root* y buscar el archivo ***pullAses.sh*** (aquí está la rama sincronizada con el servidor de pruebas)
-3. Modificar la línea de *moodle35_ases* con el nombre de la rama que estará en el servidor de pruebas
+3. Modificar la línea de `moodle35_ases` con el nombre de la rama que estará en el servidor de pruebas
 
 El proyecto se divide en las siguientes carpetas:
 * classes
@@ -26,16 +26,20 @@ El proyecto se divide en las siguientes carpetas:
 * Core
 
 ## Managers
-- Para los archivos *lib*:
+- Para los archivos `lib`:
   * El prefijo para los archivos debe ser: *pref_**
   * Las funciones internas deben iniciar con guión bajo ( _ )
 
-- Para los archivos *api*:
+- Para los archivos `api`:
   * No debe tener consultas en la base de datos (no hace uso de la base de datos)
   * No define funciones
   * No más de tres (3) líneas
   * El api sólo puede llamar a su lib (no puede llamar a otro lib)
   * Comentar la función, incluir parámetros y validaciones
+
+- Agregar Cohorte Al *Reporte Icetex*:  
+Cuando se registra una cohorte nueva, cuyos estudiantes van a tener resolución Icetex, para que aparezcan en el reporte **Histórico Icetex** se debe cambiar la consulta en la función `*get_array_students_with_resolution*`, en el archivo `*icetex_reports_lib.php*`:
+  * `... WHERE cohorts.idnumber LIKE ‘SPP%’ AND ...`  
 
 ## Amd
 * Carpeta *src*:
