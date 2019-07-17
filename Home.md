@@ -12,7 +12,7 @@ Al inicio de cada función se debe incluir una descripción general de lo que es
 
 Para cambiar el servidor de pruebas de rama se deben seguir los siguientes pasos:
 
-1. Ejecutar el comando `ssh root@direccion_ip_servidor` (ej. `ssh root@192.168.117.40`)
+1. Ejecutar el comando `ssh root@direccion_ip_servidor` (ej. `ssh root@10.162.31.172`)
 2. Desde el directorio raíz entrar a *root* y buscar el archivo ***pullAses.sh*** (aquí está la rama sincronizada con el servidor de pruebas)
 3. Modificar la línea de `moodle35_ases` con el nombre de la rama que estará en el servidor de pruebas
 
@@ -77,9 +77,17 @@ Cada módulo se divide en un archivo de interfaz y diversas carpetas de versione
 - Carpeta de versión v2:
   - *implementación*.php
 
+- En el Core para caché se implementan las siguientes funcionalidades:
+  - cc_get_value(...)
+  - cc_put_value(...)
+  - cc_update_value(...)
+  - cc_delete(...)
+
+**El caché no debería ser fundamental en el desarrollo de una funcionalidad**
+
 # Glosario
-* ASES: estrategia de acompañamiento y seguimiento estudiantil que brinda apoyo a estudiantes beneficiarios del gobierno.G programas del gobierno, como *Ser Pilo Paga, Generación E y condiciones de excepción.
+* ASES: estrategia de acompañamiento y seguimiento estudiantil que brinda apoyo a estudiantes beneficiarios de programas del gobierno, como *Ser Pilo Paga*, *Generación E* y *condiciones de excepción*.
 * Moodle: Es una plataforma de aprendizaje diseñada para brindar a los educadores, administradores y alumnos un único sistema sólido, seguro e integrado para crear entornos de aprendizaje personalizados. (https://docs.moodle.org/37/en/About_Moodle)
 * Módulo en la aplicación:
 
-# Pruebas
+
