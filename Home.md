@@ -77,7 +77,7 @@ Cada módulo se divide en un archivo de interfaz y diversas carpetas de versione
 - Carpeta de versión v2:
   - *implementación*.php
 
-- En el Core para caché se implementan las siguientes funcionalidades (_core_implementacion_):
+- En el Core para caché se implementan las siguientes funcionalidades (_core_implementacion_nombrefuncionalidad_):
   - core_cache_get_value(...)
   - core_cache_put_value(...)
   - core_cache_update_value(...)
